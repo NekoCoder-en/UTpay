@@ -1,5 +1,6 @@
-// >>> Cambia aquí el enlace de descarga del APK (botones y QR se actualizan solos)
-const APK_URL = 'https://github.com/NekoCoder-en/UTpay/releases/latest';
+// >>> Enlace directo al APK del último Release (sube el archivo como "UTPay.apk").
+//     Botones y QR se actualizan solos.
+const APK_URL = 'https://github.com/NekoCoder-en/UTpay/releases/latest/download/UTPay.apk';
 
 document.querySelectorAll('.js-apk').forEach(a => (a.href = APK_URL));
 document.getElementById('anio').textContent = new Date().getFullYear();
@@ -82,13 +83,17 @@ menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
   // Inclinación 3D de las tarjetas del equipo (solo con mouse)
   if (window.matchMedia('(hover: hover)').matches) {
     document.querySelectorAll('[data-member]').forEach(card => {
+      gsap.set(card, { transformPerspective: 900 });
+      const rx = gsap.quickTo(card, 'rotateX', { duration: .5, ease: 'power3.out' });
+      const ry = gsap.quickTo(card, 'rotateY', { duration: .5, ease: 'power3.out' });
+      let caja = null;
+      card.addEventListener('mouseenter', () => (caja = card.getBoundingClientRect()));
       card.addEventListener('mousemove', e => {
-        const r = card.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width - .5;
-        const y = (e.clientY - r.top) / r.height - .5;
-        gsap.to(card, { rotateY: x * 12, rotateX: -y * 12, y: -6, duration: .4, ease: 'power2.out' });
+        if (!caja) caja = card.getBoundingClientRect();
+        ry(((e.clientX - caja.left) / caja.width - .5) * 10);
+        rx(-((e.clientY - caja.top) / caja.height - .5) * 10);
       });
-      card.addEventListener('mouseleave', () => gsap.to(card, { rotateY: 0, rotateX: 0, y: 0, duration: .6, ease: 'power3.out' }));
+      card.addEventListener('mouseleave', () => { caja = null; rx(0); ry(0); });
     });
   }
   window.addEventListener('load', () => ScrollTrigger.refresh());
