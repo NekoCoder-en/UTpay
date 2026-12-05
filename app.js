@@ -25,6 +25,46 @@ toggle.addEventListener('click', () => setMenu(!menu.classList.contains('open'))
 menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); toggle.focus(); } });
 
+/* ---------- Tecnologías: carrusel infinito ----------
+   Cada fila se clona hasta cubrir la pantalla y se desplaza exactamente
+   el ancho de un juego de logos, así el bucle no tiene saltos. */
+(() => {
+  const marquee = document.querySelector('.tec-marquee');
+  if (!marquee || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const filas = [...marquee.querySelectorAll('[data-marquee]')];
+  const VELOCIDAD = 45; // px por segundo
+
+  const armar = () => {
+    filas.forEach(fila => {
+      fila.querySelectorAll('.tec-set[aria-hidden]').forEach(c => c.remove());
+      const set = fila.querySelector('.tec-set');
+      const ancho = set.getBoundingClientRect().width;
+      const copias = Math.ceil(window.innerWidth / ancho) + 1;
+      for (let i = 0; i < copias; i++) {
+        const c = set.cloneNode(true);
+        c.setAttribute('aria-hidden', 'true');
+        fila.appendChild(c);
+      }
+      fila.style.setProperty('--tec-paso', ancho + 'px');
+      fila.style.setProperty('--tec-dur', (ancho / VELOCIDAD).toFixed(1) + 's');
+      fila.classList.add('is-loop');
+    });
+  };
+
+  // Se arma cuando las imágenes ya tienen tamaño; se rehace al cambiar el ancho
+  const listo = () => (document.fonts ? document.fonts.ready.then(armar) : armar());
+  if (document.readyState === 'complete') listo(); else window.addEventListener('load', listo, { once: true });
+  let anchoPrevio = window.innerWidth, t;
+  window.addEventListener('resize', () => {
+    if (window.innerWidth === anchoPrevio) return;
+    anchoPrevio = window.innerWidth;
+    clearTimeout(t); t = setTimeout(armar, 200);
+  });
+
+  // Solo corre mientras está en pantalla
+  new IntersectionObserver(([e]) => marquee.classList.toggle('en-vista', e.isIntersecting), { rootMargin: '100px 0px' }).observe(marquee);
+})();
+
 /* ---------- QR y animaciones (los scripts usan defer, así que GSAP ya está cargado) ---------- */
 (() => {
   if (window.QRCode) {
