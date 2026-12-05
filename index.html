@@ -3,145 +3,194 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0f4d32">
+  <meta name="theme-color" content="#0E2A24">
   <title>UTPay · Paga tus adeudos de la UTSH desde tu celular</title>
   <meta name="description" content="UTPay es la app de la UTSH para consultar tus adeudos y materias, pagar en línea con Stripe o PayPal y descargar tus comprobantes en PDF.">
   <link rel="icon" href="img/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link href="bootstrap/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link href="estilos.css" rel="stylesheet">
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
   <!-- ===== Navegación ===== -->
-  <nav class="navbar navbar-expand-lg sticky-top bg-white border-bottom" aria-label="Navegación principal">
-    <div class="container">
-      <a class="navbar-brand d-flex align-items-center gap-2" href="#inicio">
-        <img src="img/logo.png" alt="" width="36" height="36" class="rounded-circle">
-        <span class="fw-bold">UTPay</span>
+  <nav class="nav" id="nav" aria-label="Navegación principal">
+    <div class="wrap nav-in">
+      <a class="brand" href="#inicio" aria-label="UTPay, inicio">
+        <img src="img/logo.png" alt="" width="36" height="36">
+        <span><b>UT</b>Pay</span>
       </a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
-        <span class="navbar-toggler-icon"></span>
+      <button class="nav-toggle" id="navToggle" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+        <span></span><span></span>
       </button>
-      <div class="collapse navbar-collapse" id="menu">
-        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
-          <li class="nav-item"><a class="nav-link" href="#que-es">Qué es</a></li>
-          <li class="nav-item"><a class="nav-link" href="#como-funciona">Cómo funciona</a></li>
-          <li class="nav-item"><a class="nav-link" href="#equipo">Equipo</a></li>
-          <li class="nav-item ms-lg-2"><a class="btn btn-brand btn-sm px-3" href="#descargar">Descargar</a></li>
-        </ul>
-      </div>
+      <ul class="nav-links" id="menu">
+        <li><a href="#que-es">Qué es</a></li>
+        <li><a href="#como-funciona">Cómo funciona</a></li>
+        <li><a href="#equipo">Equipo</a></li>
+        <li><a class="btn btn-mint btn-sm" href="#descargar">Descargar</a></li>
+      </ul>
     </div>
   </nav>
 
   <main id="contenido">
     <!-- ===== Hero ===== -->
     <header class="hero" id="inicio">
-      <div class="container">
-        <div class="row align-items-center gy-5">
-          <div class="col-lg-6">
-            <span class="badge-soft">App para alumnos de la UTSH</span>
-            <h1 class="display-5 fw-bold mt-3">Tus pagos escolares, desde tu celular.</h1>
-            <p class="lead text-secondary mt-3">Consulta tus adeudos y materias, paga en línea con Stripe o PayPal y guarda tus comprobantes en PDF. Sin filas y sin vueltas a ventanilla.</p>
-            <div class="d-flex flex-wrap gap-3 mt-4">
-              <a class="btn btn-brand btn-lg js-apk" href="#">Descargar para Android</a>
-              <a class="btn btn-outline-secondary btn-lg" href="#como-funciona">Ver cómo funciona</a>
-            </div>
-            <p class="small text-secondary mt-3 mb-0">Gratis · Android · Pagos seguros con Stripe y PayPal</p>
+      <div class="hero-bg" aria-hidden="true">
+        <img class="hero-deer" src="img/ciervo.png" alt="" width="328" height="468">
+        <svg class="leaf l1" viewBox="0 0 24 24"><path d="M3 21C3 11 10 3 21 3c0 11-8 18-18 18Zm0 0L14 10"/></svg>
+        <svg class="leaf l2" viewBox="0 0 24 24"><path d="M3 21C3 11 10 3 21 3c0 11-8 18-18 18Zm0 0L14 10"/></svg>
+        <svg class="leaf l3" viewBox="0 0 24 24"><path d="M3 21C3 11 10 3 21 3c0 11-8 18-18 18Zm0 0L14 10"/></svg>
+        <svg class="leaf l4" viewBox="0 0 24 24"><path d="M3 21C3 11 10 3 21 3c0 11-8 18-18 18Zm0 0L14 10"/></svg>
+      </div>
+
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="kicker" data-hero>App de pagos · UTSH</p>
+          <h1 data-hero>Paga la escuela <em>sin hacer fila.</em></h1>
+          <p class="lead" data-hero>Consulta tus adeudos y materias, paga con Stripe o PayPal y guarda tu comprobante en PDF. Todo desde tu celular, cuando quieras.</p>
+          <div class="hero-actions" data-hero>
+            <a class="btn btn-mint btn-lg js-apk" href="#">
+              Descargar para Android
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg>
+            </a>
+            <a class="btn btn-ghost btn-lg" href="#como-funciona">Ver cómo funciona</a>
           </div>
-          <div class="col-lg-6 d-flex justify-content-center">
-            <!-- Vista ilustrativa de la app -->
-            <div class="phone" aria-hidden="true">
-              <div class="phone-head">
-                <img src="img/logo.png" alt="" width="28" height="28" class="rounded-circle">
-                <span>Mi cuenta</span>
+          <ul class="hero-facts" data-hero>
+            <li><span class="mono">0</span> filas en ventanilla</li>
+            <li><span class="mono">24/7</span> para pagar</li>
+            <li><span class="mono">PDF</span> al instante</li>
+          </ul>
+        </div>
+
+        <!-- Vista ilustrativa de la app (mismos colores y tipografías que UTPay) -->
+        <div class="hero-phone" aria-hidden="true">
+          <div class="phone-stage">
+          <div class="phone" id="phone">
+            <div class="phone-notch"></div>
+            <div class="phone-top">
+              <div>
+                <small>Hola,</small>
+                <strong>Alumno UTSH</strong>
               </div>
-              <div class="phone-card total">
-                <small>Saldo pendiente</small>
-                <strong>$1,250.00</strong>
-                <span class="pill">2 adeudos</span>
-              </div>
-              <div class="phone-row"><span>Reinscripción</span><b>$950.00</b></div>
-              <div class="phone-row"><span>Constancia de estudios</span><b>$300.00</b></div>
-              <div class="phone-btn">Pagar ahora</div>
-              <div class="phone-row done"><span>✓ Pago recibido · Comprobante PDF</span></div>
+              <img src="img/logo.png" alt="" width="34" height="34">
             </div>
+            <div class="phone-balance">
+              <small>Saldo pendiente</small>
+              <strong class="mono" id="saldo">$1,250.00</strong>
+              <span class="mono">2 conceptos · vence 15 ene</span>
+            </div>
+            <p class="phone-label">Adeudos</p>
+            <div class="phone-row"><span><i class="dot"></i>Reinscripción</span><b class="mono">$950.00</b></div>
+            <div class="phone-row"><span><i class="dot"></i>Constancia de estudios</span><b class="mono">$300.00</b></div>
+            <div class="phone-pay">Pagar ahora</div>
+          </div>
+          <div class="float-card fc-1">
+            <svg viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></svg>
+            <div><b>Pago recibido</b><small class="mono">Folio UTP-04821</small></div>
+          </div>
+          <div class="float-card fc-2">
+            <svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg>
+            <div><b>Comprobante.pdf</b><small class="mono">Listo para descargar</small></div>
+          </div>
           </div>
         </div>
       </div>
     </header>
 
+    <!-- ===== Cinta de conceptos ===== -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>Reinscripción</span><span>Constancia de estudios</span><span>Credencial</span><span>Titulación</span><span>Exámenes extraordinarios</span><span>Pago con Stripe</span><span>PayPal</span><span>Comprobante PDF</span>
+        <span>Reinscripción</span><span>Constancia de estudios</span><span>Credencial</span><span>Titulación</span><span>Exámenes extraordinarios</span><span>Pago con Stripe</span><span>PayPal</span><span>Comprobante PDF</span>
+      </div>
+    </div>
+
     <!-- ===== Qué es ===== -->
     <section class="section" id="que-es">
-      <div class="container">
-        <div class="section-head">
-          <h2 class="fw-bold">¿Qué es UTPay?</h2>
-          <p class="text-secondary">Una app móvil que reúne tu situación escolar y tus pagos en un solo lugar.</p>
+      <div class="wrap">
+        <div class="head" data-reveal>
+          <p class="kicker dark"><span class="mono">01</span> Qué es</p>
+          <h2>Tu situación escolar y tus pagos, <em>en un solo lugar.</em></h2>
         </div>
-        <div class="row g-4">
-          <div class="col-md-4">
-            <article class="feature h-100">
-              <div class="icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h10"/></svg>
-              </div>
-              <h3 class="h5 fw-semibold">Consulta adeudos y materias</h3>
-              <p class="text-secondary mb-0">Revisa qué debes, cuánto y en qué materias estás inscrito, siempre actualizado.</p>
-            </article>
-          </div>
-          <div class="col-md-4">
-            <article class="feature h-100">
-              <div class="icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg>
-              </div>
-              <h3 class="h5 fw-semibold">Paga en línea</h3>
-              <p class="text-secondary mb-0">Liquida tus adeudos con tarjeta mediante Stripe o con tu cuenta de PayPal.</p>
-            </article>
-          </div>
-          <div class="col-md-4">
-            <article class="feature h-100">
-              <div class="icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 14l2 2 4-4"/></svg>
-              </div>
-              <h3 class="h5 fw-semibold">Comprobantes y avisos</h3>
-              <p class="text-secondary mb-0">Descarga tu comprobante en PDF y recibe notificaciones de pagos y fechas límite.</p>
-            </article>
-          </div>
+
+        <div class="bento">
+          <article class="card card-big" data-card>
+            <div class="card-text">
+              <h3>Consulta adeudos y materias</h3>
+              <p>Revisa qué debes, cuánto y en qué materias estás inscrito. Siempre actualizado, sin preguntar en ventanilla.</p>
+            </div>
+            <div class="mini-list" aria-hidden="true">
+              <div><span>Programación Móvil</span><em>Inscrita</em></div>
+              <div><span>Base de Datos II</span><em>Inscrita</em></div>
+              <div><span>Reinscripción</span><b class="mono">$950.00</b></div>
+              <div><span>Constancia</span><b class="mono">$300.00</b></div>
+            </div>
+          </article>
+
+          <article class="card card-dark" data-card>
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h3"/></svg>
+            </div>
+            <h3>Paga en línea</h3>
+            <p>Con tarjeta mediante Stripe o con tu cuenta de PayPal. Seguro y en segundos.</p>
+            <div class="pay-tags mono" aria-hidden="true"><span>Stripe</span><span>PayPal</span></div>
+          </article>
+
+          <article class="card" data-card>
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 14l2 2 4-4"/></svg>
+            </div>
+            <h3>Comprobante en PDF</h3>
+            <p>Al pagar se genera tu comprobante. Descárgalo o compártelo cuando lo necesites.</p>
+          </article>
+
+          <article class="card card-mint" data-card>
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></svg>
+            </div>
+            <h3>Avisos a tiempo</h3>
+            <p>Notificaciones de pagos confirmados y fechas límite para que no se te pase nada.</p>
+          </article>
+
+          <article class="card card-wide" data-card>
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M16 5a3 3 0 0 1 0 6M18 15c2 .5 3 2 3 5"/></svg>
+            </div>
+            <div>
+              <h3>También para el personal</h3>
+              <p>Finanzas y Administración gestionan conceptos, pagos y alumnos desde sus propios roles.</p>
+            </div>
+          </article>
         </div>
-        <p class="text-center text-secondary small mt-4 mb-0">El personal de Finanzas y Administración gestiona conceptos, pagos y alumnos desde sus propios roles.</p>
       </div>
     </section>
 
     <!-- ===== Cómo funciona ===== -->
-    <section class="section bg-soft" id="como-funciona">
-      <div class="container">
-        <div class="section-head">
-          <h2 class="fw-bold">Cómo funciona</h2>
-          <p class="text-secondary">Tres pasos y listo.</p>
+    <section class="section section-soft" id="como-funciona">
+      <div class="wrap">
+        <div class="head" data-reveal>
+          <p class="kicker dark"><span class="mono">02</span> Cómo funciona</p>
+          <h2>Tres pasos <em>y listo.</em></h2>
         </div>
-        <ol class="row g-4 list-unstyled steps">
-          <li class="col-md-4">
-            <div class="step h-100">
-              <span class="num">1</span>
-              <h3 class="h5 fw-semibold">Descarga e inicia sesión</h3>
-              <p class="text-secondary mb-0">Instala la app y entra con tu cuenta de alumno de la UTSH.</p>
-            </div>
+
+        <ol class="steps">
+          <li class="steps-line" aria-hidden="true"><span id="stepsFill"></span></li>
+          <li class="step" data-step>
+            <span class="step-num mono">01</span>
+            <h3>Descarga e inicia sesión</h3>
+            <p>Instala la app y entra con tu cuenta de alumno de la UTSH.</p>
           </li>
-          <li class="col-md-4">
-            <div class="step h-100">
-              <span class="num">2</span>
-              <h3 class="h5 fw-semibold">Revisa tus adeudos</h3>
-              <p class="text-secondary mb-0">Ve el detalle de lo que tienes pendiente y elige qué pagar.</p>
-            </div>
+          <li class="step" data-step>
+            <span class="step-num mono">02</span>
+            <h3>Revisa tus adeudos</h3>
+            <p>Ve el detalle de lo que tienes pendiente y elige qué pagar.</p>
           </li>
-          <li class="col-md-4">
-            <div class="step h-100">
-              <span class="num">3</span>
-              <h3 class="h5 fw-semibold">Paga y guarda tu comprobante</h3>
-              <p class="text-secondary mb-0">Paga con Stripe o PayPal y descarga tu comprobante en PDF al instante.</p>
-            </div>
+          <li class="step" data-step>
+            <span class="step-num mono">03</span>
+            <h3>Paga y guarda tu comprobante</h3>
+            <p>Paga con Stripe o PayPal y descarga tu comprobante en PDF al instante.</p>
           </li>
         </ol>
       </div>
@@ -149,39 +198,70 @@
 
     <!-- ===== Descarga ===== -->
     <section class="section" id="descargar">
-      <div class="container">
-        <div class="download">
-          <div class="row align-items-center gy-4">
-            <div class="col-md-7">
-              <h2 class="fw-bold">Pruébala hoy</h2>
-              <p class="mb-4">Descarga UTPay en tu Android y olvídate de las filas. Escanea el código con tu celular o usa el botón.</p>
-              <a class="btn btn-light btn-lg fw-semibold js-apk" href="#">Descargar APK</a>
-              <p class="small mt-3 mb-0 opacity-75">Si Android lo pide, permite instalar apps de este origen.</p>
-            </div>
-            <div class="col-md-5 d-flex justify-content-md-end justify-content-center">
-              <div class="qr-box">
-                <div id="qr" role="img" aria-label="Código QR para descargar UTPay"></div>
-                <small>Escanea para descargar</small>
-              </div>
-            </div>
+      <div class="wrap">
+        <div class="download" data-reveal>
+          <img class="download-deer" src="img/ciervo-blanco.png" alt="" aria-hidden="true" width="328" height="468">
+          <div class="download-copy">
+            <p class="kicker"><span class="mono">03</span> Descarga</p>
+            <h2>Pruébala <em>hoy.</em></h2>
+            <p>Descarga UTPay en tu Android y olvídate de las filas. Escanea el código con tu celular o usa el botón.</p>
+            <a class="btn btn-mint btn-lg js-apk" href="#">
+              Descargar APK
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg>
+            </a>
+            <p class="note">Si Android lo pide, permite instalar apps de este origen.</p>
+          </div>
+          <div class="qr-card">
+            <div id="qr" role="img" aria-label="Código QR para descargar UTPay"></div>
+            <span class="mono">Escanea para descargar</span>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ===== Equipo ===== -->
-    <section class="section bg-soft" id="equipo">
-      <div class="container">
-        <div class="section-head">
-          <h2 class="fw-bold">Equipo</h2>
-          <p class="text-secondary">Estudiantes de la UTSH que crearon UTPay.</p>
+    <section class="section section-soft" id="equipo">
+      <div class="wrap">
+        <div class="head" data-reveal>
+          <p class="kicker dark"><span class="mono">04</span> Equipo</p>
+          <h2>Hecha por alumnos, <em>para alumnos.</em></h2>
+          <p class="head-sub">Somos estudiantes de la UTSH. Creamos UTPay porque también hicimos esas filas.</p>
         </div>
-        <!-- Fotos en la carpeta "fotos"; si falta una, se muestra la inicial -->
-        <div class="row g-4 justify-content-center">
-          <div class="col-6 col-md-3"><a class="member" href="https://github.com/NekoCoder-en" target="_blank" rel="noopener"><span class="avatar">I<img src="fotos/irving.jpg" alt="Irving" width="80" height="80" loading="lazy" onerror="this.remove()"></span><strong>Irving</strong><small>Ver GitHub</small></a></div>
-          <div class="col-6 col-md-3"><a class="member" href="https://github.com/hernandez-black" target="_blank" rel="noopener"><span class="avatar">B<img src="fotos/bryant.jpg" alt="Bryant" width="80" height="80" loading="lazy" onerror="this.remove()"></span><strong>Bryant</strong><small>Ver GitHub</small></a></div>
-          <div class="col-6 col-md-3"><a class="member" href="https://github.com/Efren201" target="_blank" rel="noopener"><span class="avatar">E<img src="fotos/efren.jpg" alt="Efrén" width="80" height="80" loading="lazy" onerror="this.remove()"></span><strong>Efrén</strong><small>Ver GitHub</small></a></div>
-          <div class="col-6 col-md-3"><a class="member" href="https://github.com/JESUSMVL3" target="_blank" rel="noopener"><span class="avatar">J<img src="fotos/jesus.jpg" alt="Jesús" width="80" height="80" loading="lazy" onerror="this.remove()"></span><strong>Jesús</strong><small>Ver GitHub</small></a></div>
+
+        <!-- Fotos en la carpeta "fotos" (480x600). Si falta una, se muestra la inicial. -->
+        <div class="team">
+          <a class="member" data-member href="https://github.com/NekoCoder-en" target="_blank" rel="noopener">
+            <div class="member-photo"><span class="initial">I</span><img src="fotos/irving.jpg" alt="Irving" width="480" height="600" loading="lazy" onerror="this.remove()"></div>
+            <div class="member-info">
+              <strong>Irving</strong>
+              <span class="mono">@NekoCoder-en</span>
+            </div>
+            <span class="member-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+          </a>
+          <a class="member" data-member href="https://github.com/hernandez-black" target="_blank" rel="noopener">
+            <div class="member-photo"><span class="initial">B</span><img src="fotos/bryant.jpg" alt="Bryant" width="480" height="600" loading="lazy" onerror="this.remove()"></div>
+            <div class="member-info">
+              <strong>Bryant</strong>
+              <span class="mono">@hernandez-black</span>
+            </div>
+            <span class="member-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+          </a>
+          <a class="member" data-member href="https://github.com/Efren201" target="_blank" rel="noopener">
+            <div class="member-photo"><span class="initial">E</span><img src="fotos/efren.jpg" alt="Efrén" width="480" height="600" loading="lazy" onerror="this.remove()"></div>
+            <div class="member-info">
+              <strong>Efrén</strong>
+              <span class="mono">@Efren201</span>
+            </div>
+            <span class="member-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+          </a>
+          <a class="member" data-member href="https://github.com/JESUSMVL3" target="_blank" rel="noopener">
+            <div class="member-photo"><span class="initial">J</span><img src="fotos/jesus.jpg" alt="Jesús" width="480" height="600" loading="lazy" onerror="this.remove()"></div>
+            <div class="member-info">
+              <strong>Jesús</strong>
+              <span class="mono">@JESUSMVL3</span>
+            </div>
+            <span class="member-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+          </a>
         </div>
       </div>
     </section>
@@ -189,35 +269,22 @@
 
   <!-- ===== Pie ===== -->
   <footer class="footer">
-    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
-      <div class="d-flex align-items-center gap-2">
-        <img src="img/logo.png" alt="" width="28" height="28" class="rounded-circle">
+    <div class="wrap">
+      <p class="footer-word" aria-hidden="true"><b>UT</b>Pay</p>
+      <div class="footer-row">
         <span>© <span id="anio">2026</span> UTPay · UTSH</span>
+        <nav aria-label="Enlaces legales">
+          <a href="#">Términos de uso</a>
+          <a href="#">Aviso de privacidad</a>
+          <a href="https://github.com/NekoCoder-en/UTpay" target="_blank" rel="noopener">GitHub</a>
+        </nav>
       </div>
-      <nav aria-label="Enlaces legales" class="d-flex gap-3">
-        <a href="#">Términos de uso</a>
-        <a href="#">Aviso de privacidad</a>
-        <a href="https://github.com/NekoCoder-en/UTpay" target="_blank" rel="noopener">GitHub</a>
-      </nav>
     </div>
   </footer>
 
-  <script src="bootstrap/bootstrap.bundle.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
-  <script>
-    // >>> Cambia aquí el enlace de descarga del APK (botones y QR se actualizan solos)
-    const APK_URL = 'https://github.com/NekoCoder-en/UTpay/releases/latest';
-
-    document.querySelectorAll('.js-apk').forEach(a => a.href = APK_URL);
-    document.getElementById('anio').textContent = new Date().getFullYear();
-    window.addEventListener('load', () => {
-      if (window.QRCode) new QRCode(document.getElementById('qr'), { text: APK_URL, width: 160, height: 160, colorDark: '#0f4d32', colorLight: '#ffffff' });
-    });
-    // Cierra el menú móvil al elegir una sección
-    document.querySelectorAll('#menu a').forEach(a => a.addEventListener('click', () => {
-      const m = document.getElementById('menu');
-      if (m.classList.contains('show') && window.bootstrap) bootstrap.Collapse.getOrCreateInstance(m).hide();
-    }));
-  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="app.js" defer></script>
 </body>
 </html>

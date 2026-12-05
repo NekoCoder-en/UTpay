@@ -1,0 +1,95 @@
+// >>> Cambia aquí el enlace de descarga del APK (botones y QR se actualizan solos)
+const APK_URL = 'https://github.com/NekoCoder-en/UTpay/releases/latest';
+
+document.querySelectorAll('.js-apk').forEach(a => (a.href = APK_URL));
+document.getElementById('anio').textContent = new Date().getFullYear();
+
+/* ---------- Navegación ---------- */
+const nav = document.getElementById('nav');
+const toggle = document.getElementById('navToggle');
+const menu = document.getElementById('menu');
+
+const onScroll = () => nav.classList.toggle('solid', window.scrollY > 30 || menu.classList.contains('open'));
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+
+toggle.addEventListener('click', () => {
+  const open = menu.classList.toggle('open');
+  toggle.setAttribute('aria-expanded', open);
+  toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+  onScroll();
+});
+menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  menu.classList.remove('open');
+  toggle.setAttribute('aria-expanded', 'false');
+  onScroll();
+}));
+
+/* ---------- QR y animaciones (los scripts usan defer, así que GSAP ya está cargado) ---------- */
+(() => {
+  if (window.QRCode) {
+    new QRCode(document.getElementById('qr'), { text: APK_URL, width: 360, height: 360, colorDark: '#183C34', colorLight: '#ffffff' });
+  }
+
+  const quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!window.gsap || !window.ScrollTrigger || quieto) return;
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Hero: entrada escalonada
+  gsap.from('[data-hero]', { y: 40, opacity: 0, duration: 1, ease: 'power3.out', stagger: .1, delay: .1 });
+  gsap.from('#phone', { y: 120, rotate: 6, opacity: 0, duration: 1.3, ease: 'power3.out', delay: .25 });
+  gsap.from('.float-card', { scale: .6, opacity: 0, duration: .8, ease: 'back.out(1.7)', stagger: .2, delay: .9 });
+
+  // Contador del saldo
+  const saldo = document.getElementById('saldo');
+  const cuenta = { v: 0 };
+  gsap.to(cuenta, { v: 1250, duration: 1.6, ease: 'power2.out', delay: .7,
+    onUpdate: () => (saldo.textContent = '$' + cuenta.v.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 })) });
+
+  // Parallax del ciervo y el teléfono
+  gsap.to('.hero-deer', { yPercent: 18, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  gsap.to('.phone-stage', { y: -60, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+
+  // Títulos de sección
+  gsap.utils.toArray('[data-reveal]').forEach(el => {
+    gsap.from(el, { y: 60, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 85%' } });
+  });
+
+  // Tarjetas que suben
+  ScrollTrigger.batch('[data-card]', {
+    start: 'top 88%',
+    onEnter: items => gsap.from(items, { y: 90, opacity: 0, rotate: 2, duration: 1, ease: 'power3.out', stagger: .12 }),
+    once: true,
+  });
+
+  // Pasos: la línea se dibuja con el scroll
+  const vertical = window.matchMedia('(max-width: 760px)').matches;
+  gsap.fromTo('#stepsFill', { [vertical ? 'scaleY' : 'scaleX']: 0 }, { [vertical ? 'scaleY' : 'scaleX']: 1, ease: 'none',
+    scrollTrigger: { trigger: '.steps', start: 'top 75%', end: 'bottom 60%', scrub: true } });
+  gsap.from('[data-step]', { y: 50, opacity: 0, duration: .9, ease: 'power3.out', stagger: .2,
+    scrollTrigger: { trigger: '.steps', start: 'top 80%' } });
+
+  // QR
+  gsap.from('.qr-card', { y: 80, rotate: 14, opacity: 0, duration: 1.1, ease: 'back.out(1.4)', scrollTrigger: { trigger: '.download', start: 'top 75%' } });
+
+  // Equipo: suben una tras otra
+  gsap.from('[data-member]', { y: 110, opacity: 0, duration: 1.1, ease: 'power4.out', stagger: .12,
+    scrollTrigger: { trigger: '.team', start: 'top 85%' } });
+
+  // Pie: la palabra UTPay sube
+  gsap.from('.footer-word', { yPercent: 40, opacity: 0, duration: 1.2, ease: 'power3.out', scrollTrigger: { trigger: '.footer', start: 'top 90%' } });
+
+  // Inclinación 3D de las tarjetas del equipo (solo con mouse)
+  if (window.matchMedia('(hover: hover)').matches) {
+    document.querySelectorAll('[data-member]').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - .5;
+        const y = (e.clientY - r.top) / r.height - .5;
+        gsap.to(card, { rotateY: x * 12, rotateX: -y * 12, y: -6, duration: .4, ease: 'power2.out' });
+      });
+      card.addEventListener('mouseleave', () => gsap.to(card, { rotateY: 0, rotateX: 0, y: 0, duration: .6, ease: 'power3.out' }));
+    });
+  }
+  window.addEventListener('load', () => ScrollTrigger.refresh());
+})();

@@ -5,6 +5,6 @@ Pon aquí las fotos del equipo con EXACTAMENTE estos nombres:
   efren.jpg
   jesus.jpg
 
-- De preferencia fotos cuadradas (por ejemplo 400x400). Se recortan en círculo solas.
+- De preferencia fotos verticales 4:5 (por ejemplo 480x600), con fondo claro.
+- La página las muestra en blanco y negro con tono verde y a color al pasar el cursor.
 - Si una foto falta, la página muestra la inicial de la persona.
-- Si tu foto es .png, cambia la extensión en index.html (busca "fotos/") o conviértela a .jpg.
