@@ -14,17 +14,16 @@ const onScroll = () => nav.classList.toggle('solid', window.scrollY > 30 || menu
 window.addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 
-toggle.addEventListener('click', () => {
-  const open = menu.classList.toggle('open');
+const setMenu = open => {
+  menu.classList.toggle('open', open);
+  document.body.classList.toggle('menu-open', open);
   toggle.setAttribute('aria-expanded', open);
   toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
   onScroll();
-});
-menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-  menu.classList.remove('open');
-  toggle.setAttribute('aria-expanded', 'false');
-  onScroll();
-}));
+};
+toggle.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); toggle.focus(); } });
 
 /* ---------- QR y animaciones (los scripts usan defer, así que GSAP ya está cargado) ---------- */
 (() => {
